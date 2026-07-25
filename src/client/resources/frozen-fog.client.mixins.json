@@ -4,6 +4,7 @@
   "package": "org.kkp.frozenFog.mixin.client",
   "compatibilityLevel": "JAVA_25",
   "client": [
+    "BackgroundRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1

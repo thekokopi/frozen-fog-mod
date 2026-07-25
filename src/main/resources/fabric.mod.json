@@ -10,9 +10,6 @@
   "icon": "assets/frozen-fog/icon.png",
   "environment": "*",
   "entrypoints": {
-    "fabric-datagen": [
-      "org.kkp.frozenFog.client.FrozenFogDataGenerator"
-    ],
     "client": [
       "org.kkp.frozenFog.client.FrozenFogClient"
     ],
@@ -21,7 +18,6 @@
     ]
   },
   "mixins": [
-    "frozen-fog.mixins.json",
     {
       "config": "frozen-fog.client.mixins.json",
       "environment": "client"

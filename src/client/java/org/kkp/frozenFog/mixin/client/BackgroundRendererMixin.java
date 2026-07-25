@@ -22,6 +22,12 @@ public class BackgroundRendererMixin {
             if (fogData != null) {
                 fogData.renderDistanceStart = 0.0f;
                 fogData.renderDistanceEnd = fogData.renderDistanceEnd * 0.6f;
+
+                // blend fog color 70% towards white
+                float w = 0.6f;
+                fogData.color.x = fogData.color.x * (1 - w) + w;
+                fogData.color.y = fogData.color.y * (1 - w) + w;
+                fogData.color.z = fogData.color.z * (1 - w) + w;
             }
         }
     }
