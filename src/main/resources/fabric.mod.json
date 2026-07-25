@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "frozen-fog",
+  "version": "${version}",
+  "name": "frozen-fog",
+  "description": "",
+  "authors": [],
+  "contact": {},
+  "license": "All-Rights-Reserved",
+  "icon": "assets/frozen-fog/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-datagen": [
+      "org.kkp.frozenFog.client.FrozenFogDataGenerator"
+    ],
+    "client": [
+      "org.kkp.frozenFog.client.FrozenFogClient"
+    ],
+    "main": [
+      "org.kkp.frozenFog.FrozenFog"
+    ]
+  },
+  "mixins": [
+    "frozen-fog.mixins.json",
+    {
+      "config": "frozen-fog.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}"
+  }
+}
