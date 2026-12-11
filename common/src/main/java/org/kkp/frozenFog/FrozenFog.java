@@ -1,6 +1,7 @@
 package org.kkp.frozenFog;
 
 import net.minecraft.client.renderer.fog.FogData;
+import net.minecraft.core.SectionPos;
 
 /**
  * Loader-independent logic. Fabric, NeoForge and Forge only bootstrap the mod;
@@ -11,7 +12,7 @@ public final class FrozenFog {
 
     /** Fog is thickened when the effective render distance (in chunks) is at or below this value. */
     public static final int MAX_RENDER_DISTANCE = 3;
-    /** Fraction of the vanilla fog end distance that stays visible. */
+    /** Fraction of the fog end distance that stays visible. */
     public static final float FOG_END_FACTOR = 0.6f;
     /** How strongly the fog colour is pulled towards white (0..1). */
     public static final float WHITENESS = 0.6f;
@@ -19,17 +20,14 @@ public final class FrozenFog {
     private FrozenFog() {
     }
 
-    /**
-     * @param effectiveRenderDistance {@code Options#getEffectiveRenderDistance()}: the smaller of the
-     *                                client's render distance and the server's view distance
-     */
     public static boolean shouldApply(int effectiveRenderDistance) {
         return effectiveRenderDistance <= MAX_RENDER_DISTANCE;
     }
 
-    public static void apply(FogData fog) {
+    public static void apply(FogData fog, int effectiveRenderDistance) {
+        int renderDistanceInBlocks = effectiveRenderDistance * SectionPos.SECTION_SIZE;
         fog.renderDistanceStart = 0.0f;
-        fog.renderDistanceEnd *= FOG_END_FACTOR;
+        fog.renderDistanceEnd = Math.min(fog.renderDistanceEnd, renderDistanceInBlocks) * FOG_END_FACTOR;
 
         float w = WHITENESS;
         fog.color.x = fog.color.x * (1 - w) + w;
